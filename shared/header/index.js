@@ -1,0 +1,112 @@
+const template = document.createElement('template');
+template.innerHTML = `
+<style> 
+:host { display: block; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md, 1rem);
+  padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+  background: var(--color-surface, #151b2e);
+  color: var(--color-text, #e8ecf8);
+  font-family: var(--font, system-ui, sans-serif);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-md, 1rem) * 2);
+}
+
+strong {
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+nav {
+  display: flex;
+  gap: var(--space-md, 1rem);
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+nav a:hover {
+  opacity: 1;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md, 1rem);
+}
+
+button {
+  background: var(--color-primary, #6c8cff);
+  color: #fff;
+  border: 0;
+  border-radius: var(--radius, 8px);
+  padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+  cursor: pointer;
+}
+
+button:focus-visible,
+nav a:focus-visible {
+  outline: 2px solid var(--color-primary, #6c8cff);
+  outline-offset: 2px;
+}
+</style>        
+<header>
+  <div class="left">
+    <strong>Enceladus</strong>
+    <nav>
+      <a href="/bookings">My bookings</a>
+      <a href="/invoices">Invoices</a>
+    </nav>
+  </div>
+  <div class="user-area">
+    <span class="user"></span>
+    <button type="button">Log out</button>
+  </div>
+</header>
+`;
+
+class EnceladusHeader extends HTMLElement {
+    static observedAttributes = ['user-name'];
+
+    constructor(){
+        super();
+        this.attachShadow({mode: 'open'}).appendChild(template.content.cloneNode(true));
+    }
+
+    connectedCallback(){
+      this.shadowRoot.querySelector('button').addEventListener('click', this.handleLogout);
+      this.render();
+    }
+    
+    disconnectedCallback(){
+      this.shadowRoot.querySelector('button').removeEventListener('click', this.handleLogout);
+    }
+
+    attributeChangedCallback(){
+        this.render();
+    }
+
+    handleLogout = () => {
+        this.dispatchEvent(new CustomEvent('logout', {bubbles: true, composed: true}));
+    }
+
+    render(){
+        this.shadowRoot.querySelector('.user').textContent = this.getAttribute('user-name') ?? '';
+    }
+}
+
+    if(!customElements.get('enceladus-header')) {
+        customElements.define('enceladus-header', EnceladusHeader);
+    }

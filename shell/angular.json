@@ -57,7 +57,7 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": ["src/styles.scss", "node_modules/enceladus-design-tokens/tokens.css"],
             "polyfills": ["es-module-shims"]
           },
           "configurations": {
