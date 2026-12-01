@@ -14,7 +14,7 @@ header {
   background: var(--color-surface, #151b2e);
   color: var(--color-text, #e8ecf8);
   font-family: var(--font, system-ui, sans-serif);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
 }
 
 .left {

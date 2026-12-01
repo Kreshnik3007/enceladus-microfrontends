@@ -9,7 +9,7 @@ export const MOCK_BOOKINGS: Booking[] = [
         travelers: 2,
         status: 'confirmed',
         price: 1240,
-        currency: "$"
+        currency: "USD"
     },
     {
         id: '2',
@@ -19,7 +19,7 @@ export const MOCK_BOOKINGS: Booking[] = [
         travelers: 1,
         status: 'pending',
         price: 2200,
-        currency: "$"
+        currency: "USD"
     },
     {
         id: '3',
@@ -29,7 +29,7 @@ export const MOCK_BOOKINGS: Booking[] = [
         travelers: 4,
         status: 'cancelled',
         price: 5400,
-        currency: "$"
+        currency: "USD"
     },
     {
         id: '4',
@@ -39,6 +39,6 @@ export const MOCK_BOOKINGS: Booking[] = [
         travelers: 3,
         status: 'confirmed',
         price: 2500,
-        currency: "$"
+        currency: "USD"
     },
 ];

@@ -9,7 +9,6 @@ import 'enceladus-header';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class App {
-  protected readonly title = signal('shell');
   userName = signal('Kreshnik');
 
   onLogOut(){
