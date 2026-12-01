@@ -1,0 +1,28 @@
+<h2>My bookings</h2>
+
+@if (loading()) {
+<p>Loading your bookings...</p>
+} @else if (error()) {
+<p>{{ error() }}</p>
+<button (click)="retry()" type="button">Retry</button>
+} @else {
+<ul class="booking-list">
+    @for (booking of bookings(); track booking.id) {
+    <li>
+        <article class="booking-card">
+            <div class="booking-header">
+                <h3>{{ booking.destination }}</h3>
+                <span [class]="'badge badge-' + booking.status">{{ booking.status }}</span>
+            </div>
+            <p class="booking-details">
+                {{ booking.startDate | date }} – {{ booking.endDate | date }}
+            </p>
+            <p>{{ booking.travelers }} {{ booking.travelers === 1 ? 'traveler' : 'travelers' }}</p>
+            <p class="booking-total">{{ booking.price | currency: booking.currency }}</p>
+        </article>
+    </li>
+    } @empty {
+    <li>No bookings yet.</li>
+    }
+</ul>
+}

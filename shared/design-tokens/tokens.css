@@ -1,10 +1,14 @@
 :root {
-  --color-bg: #0b1020;
-  --color-surface: #151b2e;
-  --color-text: #e8ecf8;
-  --color-primary: #6c8cff;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --radius: 8px;
-  --font: system-ui, sans-serif;
+    --color-bg: #0b1020;
+    --color-surface: #151b2e;
+    --color-text: #e8ecf8;
+    --color-primary: #6c8cff;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --radius: 8px;
+    --font: system-ui, sans-serif;
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+    --color-border: rgba(255, 255, 255, 0.08);
 }

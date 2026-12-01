@@ -1,0 +1,70 @@
+:host {
+    display: block;
+    padding: var(--space-md);
+}
+
+.booking-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.booking-card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.booking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+
+    h3 {
+        margin: 0;
+    }
+}
+
+.booking-details {
+    margin: 0;
+    opacity: 0.8;
+}
+
+.booking-total {
+    text-align: right;
+    font-weight: 600;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+}
+
+.booking-card p {
+    margin: 0;
+}
+
+.badge {
+    font-size: 0.8rem;
+    padding: 2px var(--space-sm);
+    border-radius: 999px;
+    text-transform: capitalize;
+    border: 1px solid currentColor;
+}
+
+.badge-confirmed {
+    color: var(--color-success);
+}
+
+.badge-pending {
+    color: var(--color-warning);
+}
+
+.badge-cancelled {
+    color: var(--color-danger);
+}

@@ -1,3 +1,5 @@
+//shared header as a web component so it works for the new angular setup and for the old php setup.
+
 const template = document.createElement('template');
 template.innerHTML = `
 <style> 
@@ -78,35 +80,36 @@ nav a:focus-visible {
 `;
 
 class EnceladusHeader extends HTMLElement {
-    static observedAttributes = ['user-name'];
+  static observedAttributes = ['user-name'];
 
-    constructor(){
-        super();
-        this.attachShadow({mode: 'open'}).appendChild(template.content.cloneNode(true));
-    }
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).appendChild(template.content.cloneNode(true));
+  }
 
-    connectedCallback(){
-      this.shadowRoot.querySelector('button').addEventListener('click', this.handleLogout);
-      this.render();
-    }
-    
-    disconnectedCallback(){
-      this.shadowRoot.querySelector('button').removeEventListener('click', this.handleLogout);
-    }
+  connectedCallback() {
+    this.shadowRoot.querySelector('button').addEventListener('click', this.handleLogout);
+    this.render();
+  }
 
-    attributeChangedCallback(){
-        this.render();
-    }
+  disconnectedCallback() {
+    this.shadowRoot.querySelector('button').removeEventListener('click', this.handleLogout);
+  }
 
-    handleLogout = () => {
-        this.dispatchEvent(new CustomEvent('logout', {bubbles: true, composed: true}));
-    }
+  attributeChangedCallback() {
+    this.render();
+  }
 
-    render(){
-        this.shadowRoot.querySelector('.user').textContent = this.getAttribute('user-name') ?? '';
-    }
+  // This logout on the header doesn't log anyone out, just telling the app that the button was clicked, shell owns the session.
+  handleLogout = () => {
+    this.dispatchEvent(new CustomEvent('logout', { bubbles: true, composed: true }));
+  };
+
+  render() {
+    this.shadowRoot.querySelector('.user').textContent = this.getAttribute('user-name') ?? '';
+  }
 }
 
-    if(!customElements.get('enceladus-header')) {
-        customElements.define('enceladus-header', EnceladusHeader);
-    }
+if (!customElements.get('enceladus-header')) {
+  customElements.define('enceladus-header', EnceladusHeader);
+}
