@@ -43,7 +43,10 @@
           }
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "shell:esbuild:development"
+          }
         },
         "esbuild": {
           "builder": "@angular/build:application",
@@ -57,8 +60,13 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss", "node_modules/enceladus-design-tokens/tokens.css"],
-            "polyfills": ["es-module-shims"]
+            "styles": [
+              "src/styles.scss",
+              "node_modules/enceladus-design-tokens/tokens.css"
+            ],
+            "polyfills": [
+              "es-module-shims"
+            ]
           },
           "configurations": {
             "production": {

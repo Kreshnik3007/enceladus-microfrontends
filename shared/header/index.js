@@ -23,10 +23,6 @@ header {
   gap: calc(var(--space-md, 1rem) * 2);
 }
 
-strong {
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
-}
 
 nav {
   display: flex;
@@ -63,10 +59,22 @@ nav a:focus-visible {
   outline: 2px solid var(--color-primary, #6c8cff);
   outline-offset: 2px;
 }
+.logo {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--color-primary, #6c8cff);
+  outline-offset: 2px;
+}
 </style>        
 <header>
   <div class="left">
-    <strong>Enceladus</strong>
+    <a class="logo" href="/">Enceladus</a>
     <nav>
       <a href="/bookings">My bookings</a>
       <a href="/invoices">Invoices</a>
@@ -80,36 +88,36 @@ nav a:focus-visible {
 `;
 
 class EnceladusHeader extends HTMLElement {
-  static observedAttributes = ['user-name'];
+    static observedAttributes = ['user-name'];
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' }).appendChild(template.content.cloneNode(true));
-  }
+    constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).appendChild(template.content.cloneNode(true));
+    }
 
-  connectedCallback() {
-    this.shadowRoot.querySelector('button').addEventListener('click', this.handleLogout);
-    this.render();
-  }
+    connectedCallback() {
+        this.shadowRoot.querySelector('button').addEventListener('click', this.handleLogout);
+        this.render();
+    }
 
-  disconnectedCallback() {
-    this.shadowRoot.querySelector('button').removeEventListener('click', this.handleLogout);
-  }
+    disconnectedCallback() {
+        this.shadowRoot.querySelector('button').removeEventListener('click', this.handleLogout);
+    }
 
-  attributeChangedCallback() {
-    this.render();
-  }
+    attributeChangedCallback() {
+        this.render();
+    }
 
-  // This logout on the header doesn't log anyone out, just telling the app that the button was clicked, shell owns the session.
-  handleLogout = () => {
-    this.dispatchEvent(new CustomEvent('logout', { bubbles: true, composed: true }));
-  };
+    // This logout on the header doesn't log anyone out, just telling the app that the button was clicked, shell owns the session.
+    handleLogout = () => {
+        this.dispatchEvent(new CustomEvent('logout', { bubbles: true, composed: true }));
+    };
 
-  render() {
-    this.shadowRoot.querySelector('.user').textContent = this.getAttribute('user-name') ?? '';
-  }
+    render() {
+        this.shadowRoot.querySelector('.user').textContent = this.getAttribute('user-name') ?? '';
+    }
 }
 
 if (!customElements.get('enceladus-header')) {
-  customElements.define('enceladus-header', EnceladusHeader);
+    customElements.define('enceladus-header', EnceladusHeader);
 }

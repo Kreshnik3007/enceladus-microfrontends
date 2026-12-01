@@ -1,3 +1,14 @@
+import { loadRemoteModule } from '@angular-architects/native-federation';
 import { Routes } from '@angular/router';
+import { NotFound } from './pages/not-found/not-found';
+import { Home } from './pages/home/home';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', component: Home },
+  {
+    path: 'bookings',
+    loadChildren: () =>
+      loadRemoteModule('pandora', './routes').then((m) => m.BOOKING_ROUTES),
+  },
+  { path: '**', component: NotFound },
+];
