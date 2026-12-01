@@ -1,9 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { BookingService } from '../../services/booking-service';
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-my-bookings',
-  imports: [CurrencyPipe, DatePipe],
+  imports: [CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './my-bookings.html',
   styleUrl: './my-bookings.scss',
 })

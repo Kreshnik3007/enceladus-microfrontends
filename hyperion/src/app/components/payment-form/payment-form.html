@@ -1,0 +1,32 @@
+<h2>Payment for booking {{ bookingId }}</h2>
+
+<form class="payment-form" [formGroup]="form" (ngSubmit)="pay()">
+  <label>
+    Cardholder name
+    <input formControlName="cardholder" autocomplete="cc-name" />
+  </label>
+
+  <label>
+    Card number
+    <input formControlName="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234123412341234" />
+  </label>
+
+  <div class="row">
+    <label>
+      Expiry
+      <input formControlName="expiry" autocomplete="cc-exp" placeholder="MM/YY" />
+    </label>
+    <label>
+      CVC
+      <input formControlName="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" />
+    </label>
+  </div>
+
+  <button type="submit" [disabled]="paying() || paid()">
+    {{ paying() ? 'Paying...' : 'Pay' }}
+  </button>
+</form>
+
+@if (paid()) {
+  <div class="toast" role="status">Payment confirmed. Taking you to your bookings...</div>
+}

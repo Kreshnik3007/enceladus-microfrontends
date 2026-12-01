@@ -18,7 +18,12 @@
                 {{ booking.startDate | date }} – {{ booking.endDate | date }}
             </p>
             <p>{{ booking.travelers }} {{ booking.travelers === 1 ? 'traveler' : 'travelers' }}</p>
-            <p class="booking-total">{{ booking.price | currency: booking.currency }}</p>
+            <div class="booking-footer">
+                <p class="booking-total">{{ booking.price | currency: booking.currency }}</p>
+                @if (booking.status === 'pending') {
+                <a class="pay-link" [routerLink]="['/payments', booking.id]">Pay now</a>
+                }
+            </div>
         </article>
     </li>
     } @empty {

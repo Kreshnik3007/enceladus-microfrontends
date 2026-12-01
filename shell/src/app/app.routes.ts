@@ -10,5 +10,10 @@ export const routes: Routes = [
     loadChildren: () =>
       loadRemoteModule('pandora', './routes').then((m) => m.BOOKING_ROUTES),
   },
+  {
+    path: 'payments',
+    loadChildren: () =>
+      loadRemoteModule('hyperion', './routes').then((m) => m.PAYMENT_ROUTES),
+  },
   { path: '**', component: NotFound },
 ];

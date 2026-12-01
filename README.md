@@ -5,6 +5,8 @@ Architecture proposal and proof of concept for migrating the monolith from PHP, 
 ## Structure or the repo: 
 - shell/ - will have layouts, header, routing, and will load microfrontends - on port 4200
 - pandora/ - bookings microfrontend, built to show the users bookings with some mocked data - on port 4201 
+- hyperion/ - payments microfrontend, pays a booking by its id - on port 4202
+- mock-api/ - fake BE with json-server, for now holds the bookings - on port 3000 
 - shared/header/ - shared header as a web component 
 - shared/design-tokens/ - shared css variables 
 
@@ -12,14 +14,23 @@ In a real app each of these would have been its own repo, here i've put them in 
 
 ## How to run the app: 
 
-```bash 
- cd app # pandora or shell 
- npm install 
- ng serve 
-```
+Each app runs in its own terminal. Cd to every folder e.g cd shell, cd pandora...
 
-Open app on http://localhost:4200
-For pandora app runs on http://localhost:4201 - steps to run are the same. 
+```bash 
+ npm install 
+ npm start
+```
+Start the shell last, after mock-api, pandora and hyperion are running.
+
+Open app on http://localhost:4200 
+
+## What to try or test 
+
+- From the main page click on My bookings
+- My bookings loads the bookings from the mock api.
+- Click pay now on any booking that is on pending status, fill the form and pay.
+- Once confirmed user is navigated back to my bookings and status switches from pending to confirmed.
+- To reset the data just go to db.json under mock-api directory and change any status back to what it was or play with it as you want.
 
 
 // next is arch proposal... 

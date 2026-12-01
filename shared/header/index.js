@@ -77,6 +77,7 @@ nav a:focus-visible {
     <a class="logo" href="/">Enceladus</a>
     <nav>
       <a href="/bookings">My bookings</a>
+      <a href="/hotels">Hotels</a>
       <a href="/invoices">Invoices</a>
     </nav>
   </div>
@@ -97,11 +98,13 @@ class EnceladusHeader extends HTMLElement {
 
     connectedCallback() {
         this.shadowRoot.querySelector('button').addEventListener('click', this.handleLogout);
+        this.shadowRoot.addEventListener('click', this.handleLinkClick);
         this.render();
     }
 
     disconnectedCallback() {
         this.shadowRoot.querySelector('button').removeEventListener('click', this.handleLogout);
+        this.shadowRoot.removeEventListener('click', this.handleLinkClick);
     }
 
     attributeChangedCallback() {
@@ -116,6 +119,22 @@ class EnceladusHeader extends HTMLElement {
     render() {
         this.shadowRoot.querySelector('.user').textContent = this.getAttribute('user-name') ?? '';
     }
+    // shell to handle navigation with the router, so the page doesnt reload on link clicks
+    handleLinkClick = (event) => {
+        const link = event.target.closest('a');
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+
+        const navigateEvent = new CustomEvent('navigate', {
+            detail: { path: link.getAttribute('href') },
+            bubbles: true,
+            composed: true,
+            cancelable: true,
+        });
+
+        if (!this.dispatchEvent(navigateEvent)) {
+            event.preventDefault();
+        }
+    };
 }
 
 if (!customElements.get('enceladus-header')) {

@@ -1,36 +1,51 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { BookingService } from './booking-service';
 import { MOCK_BOOKINGS } from '../mocks/bookings.mock';
+import { BookingService } from './booking-service';
 
 describe('BookingService', () => {
   let service: BookingService;
+  let http: HttpTestingController;
 
   beforeEach(() => {
-    vi.useFakeTimers();
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [BookingService, provideHttpClient(), provideHttpClientTesting()],
+    });
     service = TestBed.inject(BookingService);
+    http = TestBed.inject(HttpTestingController);
   });
 
   afterEach(() => {
-    vi.useRealTimers();
+    http.verify();
   });
 
   it('loads bookings and turns loading off', () => {
     service.load();
     expect(service.loading()).toBe(true);
 
-    vi.advanceTimersByTime(600);
+    http.expectOne('http://localhost:3000/bookings').flush(MOCK_BOOKINGS);
 
     expect(service.bookings()).toEqual(MOCK_BOOKINGS);
     expect(service.loading()).toBe(false);
     expect(service.error()).toBeNull();
   });
 
+  it('shows an error when the request fails', () => {
+    service.load();
+
+    http
+      .expectOne('http://localhost:3000/bookings')
+      .flush(null, { status: 500, statusText: 'Server Error' });
+
+    expect(service.error()).toBe('Could not load bookings');
+    expect(service.loading()).toBe(false);
+  });
+
   it('ignores a second load while one is running', () => {
     service.load();
     service.load();
-    vi.advanceTimersByTime(600);
 
-    expect(service.bookings().length).toBe(MOCK_BOOKINGS.length);
+    http.expectOne('http://localhost:3000/bookings').flush(MOCK_BOOKINGS);
   });
 });

@@ -34,8 +34,12 @@
 }
 
 .booking-total {
-    text-align: right;
     font-weight: 600;
+}
+
+.booking-footer {
+    display: flex;
+    align-items: center;
     padding-top: var(--space-sm);
     border-top: 1px solid var(--color-border);
 }
@@ -62,4 +66,11 @@
 
 .badge-cancelled {
     color: var(--color-danger);
+}
+
+.pay-link {
+    margin-left: auto;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
 }

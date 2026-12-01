@@ -1,4 +1,8 @@
-<enceladus-header [attr.user-name]="userName()" (logout)="onLogOut()"></enceladus-header>
+<enceladus-header
+  [attr.user-name]="userName()"
+  (logout)="onLogOut()"
+  (navigate)="onNavigate($event)"
+></enceladus-header>
 <main class="app-main">
   <router-outlet></router-outlet>
 </main>
