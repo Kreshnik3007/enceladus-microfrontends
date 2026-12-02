@@ -1,4 +1,16 @@
-<h2>Payment for booking {{ bookingId }}</h2>
+@if (loading()) {
+<p>Loading booking...</p>
+} @else if (loadError()) {
+<p>Could not load this booking.</p>
+<a routerLink="/bookings">Back to my bookings</a>
+} @else if (booking(); as booking) {
+@if (booking.status !== 'pending') {
+<h2>{{ booking.destination }}</h2>
+<p>This booking can't be paid, it is {{ booking.status }}.</p>
+<a routerLink="/bookings">Back to my bookings</a>
+} @else {
+<h2>Payment for {{ booking.destination }}</h2>
+<p class="amount">Total: {{ booking.price | currency: booking.currency }}</p>
 
 <form class="payment-form" [formGroup]="form" (ngSubmit)="pay()">
   <label>
@@ -22,11 +34,17 @@
     </label>
   </div>
 
+  @if (payError()) {
+  <p class="error" role="alert">Payment failed, please try again.</p>
+  }
+
   <button type="submit" [disabled]="paying() || paid()">
     {{ paying() ? 'Paying...' : 'Pay' }}
   </button>
 </form>
+}
+}
 
 @if (paid()) {
-  <div class="toast" role="status">Payment confirmed. Taking you to your bookings...</div>
+<div class="toast" role="status">Payment confirmed. Taking you to your bookings...</div>
 }
