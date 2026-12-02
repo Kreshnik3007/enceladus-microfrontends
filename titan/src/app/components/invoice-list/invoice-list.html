@@ -1,0 +1,31 @@
+<h2>Invoices</h2>
+
+@if (loading()) {
+<p>Loading your invoices...</p>
+} @else if (error()) {
+<p>{{ error() }}</p>
+<button (click)="retry()" type="button">Retry</button>
+} @else if (invoices().length) {
+<table class="invoice-table">
+  <thead>
+    <tr>
+      <th>Invoice</th>
+      <th>Trip</th>
+      <th>Issued</th>
+      <th class="amount">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (invoice of invoices(); track invoice.id) {
+    <tr>
+      <td>{{ invoice.id }}</td>
+      <td>{{ invoice.destination }}</td>
+      <td>{{ invoice.issueDate | date }}</td>
+      <td class="amount">{{ invoice.amount | currency: invoice.currency }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
+} @else {
+<p>No invoices yet.</p>
+}

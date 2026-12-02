@@ -15,5 +15,10 @@ export const routes: Routes = [
     loadChildren: () =>
       loadRemoteModule('hyperion', './routes').then((m) => m.PAYMENT_ROUTES),
   },
+  {
+    path: 'invoices',
+    loadChildren: () =>
+      loadRemoteModule('titan', './routes').then((m) => m.INVOICE_ROUTES),
+  },
   { path: '**', component: NotFound },
 ];
