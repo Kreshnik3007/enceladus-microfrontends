@@ -1,0 +1,25 @@
+<h2>Hotels</h2>
+
+@if (loading()) {
+<p>Loading hotels...</p>
+} @else if (error()) {
+<p>{{ error() }}</p>
+<button (click)="retry()" type="button">Retry</button>
+} @else {
+<ul class="hotel-list">
+  @for (hotel of hotels(); track hotel.id) {
+  <li>
+    <article class="hotel-card">
+      <h3>{{ hotel.name }}</h3>
+      <p class="hotel-destination">{{ hotel.destination }}</p>
+      <div class="hotel-footer">
+        <p>★ {{ hotel.rating }}</p>
+        <p class="hotel-price">{{ hotel.pricePerNight | currency: hotel.currency }} / night</p>
+      </div>
+    </article>
+  </li>
+  } @empty {
+  <li>No hotels found.</li>
+  }
+</ul>
+}

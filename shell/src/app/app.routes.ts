@@ -20,5 +20,10 @@ export const routes: Routes = [
     loadChildren: () =>
       loadRemoteModule('titan', './routes').then((m) => m.INVOICE_ROUTES),
   },
+  {
+    path: 'hotels',
+    loadChildren: () =>
+      loadRemoteModule('prometheus', './routes').then((m) => m.HOTEL_ROUTES),
+  },
   { path: '**', component: NotFound },
 ];

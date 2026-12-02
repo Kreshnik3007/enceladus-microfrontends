@@ -1,4 +1,38 @@
 {
+    "hotels": [
+        {
+            "id": "1",
+            "name": "Red Dune Lodge",
+            "destination": "Mars Base",
+            "rating": 4.5,
+            "pricePerNight": 320,
+            "currency": "USD"
+        },
+        {
+            "id": "2",
+            "name": "Ring View Suites",
+            "destination": "Titan",
+            "rating": 4.8,
+            "pricePerNight": 540,
+            "currency": "USD"
+        },
+        {
+            "id": "3",
+            "name": "Cloud Deck Hotel",
+            "destination": "Venus",
+            "rating": 3.9,
+            "pricePerNight": 210,
+            "currency": "USD"
+        },
+        {
+            "id": "4",
+            "name": "Ice Crater Inn",
+            "destination": "Pluto",
+            "rating": 4.2,
+            "pricePerNight": 280,
+            "currency": "USD"
+        }
+    ],
     "invoices": [
         {
             "id": "INV-2027-001",

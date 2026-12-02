@@ -7,7 +7,8 @@ Architecture proposal and proof of concept for migrating the monolith from PHP, 
 - pandora/ - bookings microfrontend, built to show the users bookings with some mocked data - on port 4201 
 - hyperion/ - payments microfrontend, pays a booking by its id - on port 4202
 - titan/ - invoices microfrontend, lists invoices for paid trips - on port 4203
-- mock-api/ - fake BE with json-server, for now holds mock data for invoices and bookings - on port 3000 
+- prometheus/ - hotels microfrontend, lists hotels per destination - on port 4204
+- mock-api/ - fake BE with json-server, for now holds mock data for bookings, invoices and hotels - on port 3000
 - shared/header/ - shared header as a web component 
 - shared/design-tokens/ - shared css variables 
 
@@ -21,7 +22,7 @@ Each app runs in its own terminal. Cd to every folder e.g cd shell, cd pandora..
  npm install 
  npm start
 ```
-Start the shell last, after mock-api, pandora, hyperion and titan are running.
+Start the shell last, after mock-api, pandora, hyperion, titan and prometheus are running.
 
 Open app on http://localhost:4200 
 
@@ -33,6 +34,7 @@ Open app on http://localhost:4200
 - Once confirmed user is navigated back to my bookings and status switches from pending to confirmed.
 - To reset the data just go to db.json under mock-api directory and change any status back to what it was or play with it as you want.
 - Go on invoices on header and you can see the past bookings confirmed invoices. 
+- Go on hotels on header and you can see the list of hotels per destination.
 
 // next is arch proposal... 
 

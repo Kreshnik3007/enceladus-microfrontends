@@ -1,7 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { Booking } from '../models/booking.model';
-import { MOCK_BOOKINGS } from '../mocks/bookings.mock';
-import { delay, finalize, of } from 'rxjs';
+import { finalize } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
 
