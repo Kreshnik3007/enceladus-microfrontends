@@ -35,7 +35,7 @@ Why I chose this, and the alternatives I compared, are in [research.md](research
 
 ## Proposed architecture 
 
-![Proposed Architeture](images/Proposed_architecture.png)
+![Proposed Architecture](images/Proposed_architecture.png)
 
 ### The shell 
 
@@ -101,7 +101,7 @@ than a shared library that couples everyone's releases. Something becomes shared
 
 - One central identity provider (OIDC), used by both the legacy app and the new apps
 - The session lives in a secure HttpOnly cookie on the shared domain, so users log in once for old and new parts. 
-- The api's sit behind the same gateway and domain, so the remotes never handle tokens themselves. 
+- The APIs sit behind the same gateway and domain, so the remotes never handle tokens themselves. 
 
 ### Payments 
 
@@ -113,9 +113,9 @@ than a shared library that couples everyone's releases. Something becomes shared
 
 ### Design System 
 
-- Owned by the UI/UX team together with the platform squad. 
+- Owned by the UX/UI team together with the platform squad. 
 - Design tokens as CSS vars, so every migrated app and also the legacy share the same colours and spacing. 
-- Shared pieces that must work in both old and new, like the header, are build as Web Components. 
+- Shared pieces that must work in both old and new, like the header, are built as Web Components. 
 - Versioned packages: so squads upgrade at their own pace. 
 
 ### Reliability 
@@ -133,7 +133,7 @@ The logged in booking app is client-side rendered. Public pages that need SEO su
 
 ## Migration: old and new side by side 
 
-### Stranglers fig
+### Strangler fig
 
 A gateway in front of the platform decides, per URL path, whether a request goes to the new apps or the legacy app. 
 
@@ -170,8 +170,8 @@ While Hyperion is still legacy, Pay now is a normal link with a full page load, 
 - Month 1-2: Foundation such as Gateway, shell, identity provider, design tokens, shared header, CI/CD templates, monitoring.
 - Month 3-4: Titan in production with feature flags and gradual rollout. 
 - Month 5-9: Prometheus and Pandora, one section at a time. 
-- Month 9-11: Hyperion with ful end to end testing. 
-- Month 12: Stabilising, performance tuning and retirign the legacy parts where safe. 
+- Month 9-11: Hyperion with full end to end testing. 
+- Month 12: Stabilising, performance tuning and retiring the legacy parts where safe. 
 
 ---
 
@@ -202,7 +202,7 @@ That's rare. Everyday releases of existing remotes do not touch the shell at all
 ### Observability 
 
 - The gateway adds a correlation ID to every request, so one booking can be traced from the browser to the backend. 
-- Error trackign and performance monitoring per microfrontend. 
+- Error tracking and performance monitoring per microfrontend. 
  
 --- 
 

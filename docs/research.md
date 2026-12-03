@@ -51,21 +51,21 @@ release for everyone, so it doesn't meet the request and the goal.
 Both actually follow the same model: a shell loads remotes at runtime and shared libraries like Angular once.
 
 - **It works with Angular's current build system(esbuild).** Webpack module federation would keep every app on the older Webpack builder, which is slower and not where Angular is going. 
-- **It is build on web standards** Remotes are plain ES modules, and the shell builds an import map at startup.
+- **It is built on web standards** Remotes are plain ES modules, and the shell builds an import map at startup.
 - **The core is the bundler - and framework agnostic**, so it does not lock the platform to one tool. 
 - **It is versioned together with Angular majors** which makes the upgrades predictable. 
 
 
 
 What I am careful about:
-- Its comunity is smaller than Module Federation's community.
+- Its community is smaller than Module Federation's community.
 - I have not used it in production before, which is the reason i built the proof of concept.
 - Module Federation stays as a fallback if a blocking issue would show up.
 
 ## 5. Why Angular? 
 
 - Assuming the squads have Angular experience or are willing to adopt it, Angular provides a consistent foundation across the platform. My own Angular experience also allowed me to validate the proposed architecture through the PoC.
-- Angular is opinionated, so code looks the same accross squads in different countries. That helps reviews, onboarding and moving people between squads. 
+- Angular is opinionated, so code looks the same across squads in different countries. That helps reviews, onboarding and moving people between squads. 
 - Long-term support and a predictable release schedule suit a large product. 
 - One main framework means one design system implementation and one shared runtime. 
 
@@ -103,13 +103,13 @@ To make old and new feel like one product during the migration:
 - The same header for every page, built once as a Web Component so it works with both Angular and legacy PHP, same as what we have under our shared header on the PoC. 
 - The same design tokens (CSS vars) in old and new styles.
 
-## 9. What i learned from this proof of concept 
+## 9. What I learned from this proof of concept 
 
 Building the PoC confirmed the main ideas and showed some things i would not have seen in paper: 
 
 - Runtime loading works as expected. The shell loads all apps served separately, and a payment flow works across two of them with only an ID passed between them. 
 - All Apps must be on the same Angular major version. By mistake i created one app in Angular 22 with CLI, and the federation config was not compatible. This tells us major upgrades need to be coordinated properly. 
-- Remotes should bring their own providers: a Remote's root injector is the shell's, so a remote that relies on root silently depends on the shell's setup. Registering provideHttpClient and services on the remote's own routes keeps it indepenendent. 
+- Remotes should bring their own providers: a Remote's root injector is the shell's, so a remote that relies on root silently depends on the shell's setup. Registering provideHttpClient and services on the remote's own routes keeps it independent. 
 - A remote that is down doesn't stop the shell. The shell skips it at startup, and when a user opens its section the route shows "this section is unavailable" while the rest of the app keeps working. The section comes back after a page reload, because the shell reads the manifest once on load. One thing that still matters: a remote that answers slowly delays the shell's startup, because the shell waits for every remoteEntry.json.
 - A shared header needs a navigation contract: Plain links reload the whole app on every click. The header now sends a navigate event that the shell handles with its router, and legacy php pages simply can follow the link. 
 - Some Native Federation options have side effects. With ignoreUnusedDeps turned on, the remote calculated its shared dependencies at startup, and in development rxjs and @angular/common failed to load ("Unsupported Content-Type text/html"). Turning the option off in the remotes fixed it.

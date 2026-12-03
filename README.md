@@ -7,7 +7,7 @@ Architecture proposal and proof of concept for migrating the monolith to Angular
 - [Research](docs/research.md) - how I got to the solution, the options I compared and what I learned from the PoC
 - [Architecture](docs/architecture.md) - the proposal, decisions, migration plan, risks and the PoC scope
 
-## Structure or the repo: 
+## Structure of the repo: 
 - shell/ - layouts, header, routing, and loads the microfrontends - on port 4200
 - pandora/ - bookings microfrontend, built to show the users bookings with some mocked data - on port 4201 
 - hyperion/ - payments microfrontend, pays a booking by its id - on port 4202
